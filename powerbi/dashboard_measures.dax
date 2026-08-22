@@ -1,0 +1,19 @@
+Total Flights = COUNTROWS(FactFlights)
+
+Total Revenue (VND) = SUM(FactFlights[total_price])
+
+Average Fare (VND) = AVERAGE(FactFlights[total_price])
+
+Weekend Flights =
+CALCULATE(
+    [Total Flights],
+    FactFlights[is_weekend] = TRUE()
+)
+
+Weekend Flight Share = DIVIDE([Weekend Flights], [Total Flights])
+
+Average Flight Duration (Minutes) =
+AVERAGEX(
+    FactFlights,
+    DATEDIFF(FactFlights[f_time_from], FactFlights[f_time_to], MINUTE)
+)

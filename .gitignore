@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+# Keep the safe configuration template in the repository.
+!.env.example
+
+# Power BI .pbix and .pbit deliverables are intentionally tracked.
+
+# Airflow and Spark runtime
+.airflow/
+airflow.cfg
+airflow.db
+logs/
+spark-warehouse/
+metastore_db/
+derby.log
+spark_cleaned_data/
+data/processed/
+
+# Jupyter and operating system
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

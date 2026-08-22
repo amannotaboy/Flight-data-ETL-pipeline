@@ -1,0 +1,39 @@
+name: Validate repository
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python entry points
+        run: |
+          python -m py_compile \
+            dag/flight_ingestion_dag.py \
+            etl/load_to_postgres.py \
+            spark/clean_flight.py \
+            spark/test_spark.py
+      - name: Verify the published dashboard snapshot
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          path = Path("data/final_flight_new_col.csv")
+          expected = {
+              "code", "code_name", "f_code", "f_time_from", "f_time_to",
+              "total_price", "from", "to", "type", "flight_date", "weekday",
+              "month", "hour", "weekday_name", "is_weekend", "flight_id",
+          }
+          with path.open(encoding="utf-8", newline="") as file:
+              reader = csv.reader(file)
+              header = next(reader)
+              assert expected == set(header), header
+              assert next(reader, None) is not None, "Dashboard snapshot has no rows"
+          PY
