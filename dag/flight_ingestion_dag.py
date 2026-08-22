@@ -8,15 +8,15 @@ from pathlib import Path
 
 import pendulum
 
-try:  # Airflow 3 public interface
+try:  
     from airflow.sdk import DAG
-except ImportError:  # Airflow 2 compatibility
+except ImportError:  
     from airflow import DAG
 
-try:  # Airflow 3 standard provider
+try:  
     from airflow.providers.standard.operators.bash import BashOperator
     from airflow.providers.standard.operators.python import PythonOperator
-except ImportError:  # Airflow 2 compatibility
+except ImportError:  
     from airflow.operators.bash import BashOperator
     from airflow.operators.python import PythonOperator
 
