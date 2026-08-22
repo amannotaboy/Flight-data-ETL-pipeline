@@ -1,10 +1,5 @@
-# Keep source files consistent across operating systems.
+
 * text=auto eol=lf
 
-# Preserve the published CSV files byte-for-byte.
 data/final_flight.csv -text -whitespace
 data/final_flight_new_col.csv -text -whitespace
-
-# Power BI deliverables are binary files and must not be line-normalized.
-powerbi/*.pbix binary
-powerbi/*.pbit binary
